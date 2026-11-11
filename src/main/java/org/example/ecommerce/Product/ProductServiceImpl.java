@@ -1,5 +1,6 @@
 package org.example.ecommerce.Product;
 
+import org.example.ecommerce.exception.ProductNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +26,8 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product findById(long id) {
-        return null;
+        return productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException("No product found with id " + id));
     }
 
 
