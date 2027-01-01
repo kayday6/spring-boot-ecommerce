@@ -1,26 +1,27 @@
 package org.example.ecommerce.Product;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 
-@Setter
 @Getter
 @Entity
 @NoArgsConstructor
-@AllArgsConstructor
+
 
 @Table(name = "Products")
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    public String name;
-    public double price;
-    public Product(String name, double price) {
+    @Setter
+    private String name;
+    @Setter
+    private BigDecimal price;
+    public Product(String name, BigDecimal price) {
         this.name = name;
         this.price = price;
 

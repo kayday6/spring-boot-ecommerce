@@ -1,41 +1,29 @@
 package org.example.ecommerce.Product;
 
 
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@Controller
+@RestController
 public class ProductController {
-    private final ProductRepository productRepository;
     private final ProductService productService;
 
-    public ProductController(ProductService productService, ProductRepository productRepository) {
+    public ProductController(ProductService productService) {
         this.productService = productService;
-        this.productRepository = productRepository;
     }
     @GetMapping("/products")
-    public String viewProducts(Model model) {
-        List<Product> productList = productService.findAll();
-        model.addAttribute("products", productList);
-        return "products.html";
+    public List<Product> viewProducts() {
+        List<Product> products = productService.findAll();
+        return products;
     }
     @PostMapping(path = "/products")
-    public String addProduct(
-            @RequestParam String name,
-            @RequestParam double price,
-            Model model
-    ) {
-        Product p = new Product();
-        p.setName(name);
-        p.setPrice(price);
-        productRepository.save(p);
-        var products = productService.findAll();
-        model.addAttribute("products", products);
-        return "redirect:/products";
+    public ResponseEntity<Product> addProduct(@RequestBody Product p) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(productService.addProduct(p));
     }
 }

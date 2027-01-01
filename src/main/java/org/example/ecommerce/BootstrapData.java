@@ -5,6 +5,8 @@ import org.example.ecommerce.Product.ProductRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+
 @Component
 public class BootstrapData implements CommandLineRunner {
      public final ProductRepository productRepository;
@@ -17,13 +19,13 @@ public BootstrapData(ProductRepository productRepository) {
         Product p1 = new Product();
         //p1.setId(1L);
         p1.setName("Apple");
-        p1.setPrice(100);
+        p1.setPrice(BigDecimal.valueOf(100));
         productRepository.save(p1);
 
         Product p2 = new Product();
         //p2.setId(2L);
         p2.setName("Banana");
-        p2.setPrice(200);
+        p2.setPrice(BigDecimal.valueOf(100));
         productRepository.save(p2);
 
 

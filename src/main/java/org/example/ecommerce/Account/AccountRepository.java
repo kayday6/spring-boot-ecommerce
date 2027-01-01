@@ -1,11 +1,9 @@
 package org.example.ecommerce.Account;
 
-import org.springframework.data.jdbc.repository.query.Query;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface AccountRepository extends CrudRepository<Account, Long> {
-    @Query("SELECT * FROM account WHERE name = :name")
+public interface AccountRepository extends JpaRepository<Account, Long> {
     List<Account> findByName(String name);
 }
